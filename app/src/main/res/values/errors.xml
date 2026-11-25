@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- hints -->
+    <string name="category_hint_label">Enter a label (not translatable) or use one below (translatable)</string>
+    <string name="category_hint_translatableIds">A predefined list of translated labels</string>
+    <string name="category_hint_relation">Select the best relation type with its parent </string>
+    <string name="category_hint_price">Enter a price in cents or nothing</string>
+    <string name="category_hint_hidden">Select if this category will be hidden or not</string>
+
+    <string name="table_hint_name">Enter a name or just a number</string>
+    <string name="table_hint_seatcount">Enter the number of seats</string>
+
+    <string name="order_hint_nowday">Select the current day</string>
+
+    <string name="reservation_hint_mode">Select how the reservation is made</string>
+    <string name="reservation_hint_day">Select a reservation day</string>
+    <string name="reservation_hint_name">Enter the customer name</string>
+
+    <!-- errors -->
+    <string name="value_null">No value yet</string>
+    <string name="value_empty">Value is empty</string>
+    <string name="value_blank">Value is blank</string>
+    <string name="value_too_short">Value is too short</string>
+    <string name="value_too_long">Value is too long</string>
+    <string name="value_cannot_be_negative">Value cannot be negative</string>
+
+    <string name="dynamic_text_no_set">No value yet</string>
+    <string name="dynamic_text_both_set">Both values set</string>
+    <string name="dynamic_text_strange_set">Strange value yet</string>
+
+    <string name="reservation_seat_at_least_one">At least one customer</string>
+    <string name="reservation_seat_exceeds_table">table cannot accept all customers</string>
+    <string name="reservation_mode_no_set">No value yet</string>
+    <string name="reservation_day_must_set">Reservation day must set</string>
+
+</resources>

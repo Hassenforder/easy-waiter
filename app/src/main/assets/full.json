@@ -1,0 +1,281 @@
+{
+  "type": "ROOT",
+  "labelIdName": "category_order",
+  "children": [
+    {
+      "type": "SUB_MENU",
+      "labelIdName": "category_order_l1_starter",
+      "children": [
+        { "type": "WORKPLACE", "labelIdName": "category_workplace_starter", "noCheck": true },
+        {
+          "type": "BELONGS",
+          "label": "ceasar salad",
+          "children": [
+            { "type": "PRICE", "price" : 700 }
+          ]
+        },
+        {
+          "type": "BELONGS",
+          "label": "smoked trout",
+          "children": [
+            { "type": "PRICE", "price" : 1200 }
+          ]
+        },
+        {
+          "type": "BELONGS",
+          "label": "fried cheese",
+          "children": [
+            { "type": "PRICE", "price" : 1000 }
+          ]
+        },
+        {
+          "type": "BELONGS",
+          "label": "soup",
+          "children": [
+            { "type": "PRICE", "price" : 300 }
+          ]
+        },
+        {
+          "type": "BELONGS",
+          "label": "shrimps",
+          "children": [
+            { "type": "PRICE", "price" : 600 }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUB_MENU",
+      "labelIdName": "category_order_l1_main",
+      "children": [
+        { "type": "WORKPLACE", "labelIdName": "category_workplace_cook", "noCheck": true },
+        {
+          "type": "SUB_MENU",
+          "labelIdName": "category_order_l2_pasta",
+          "children": [
+            { "type": "PRICE", "price" : 900 },
+            { "type": "BELONGS", "label": "spaghetti" },
+            { "type": "BELONGS", "label": "lasagna" },
+            { "type": "BELONGS", "label": "tortellini" },
+            { "type": "BELONGS", "label": "farfalle" },
+            { "type": "BELONGS", "label": "tagliatella" },
+            { "type": "BELONGS", "label": "fettuccine" },
+            { "type": "BELONGS", "label": "fusilli" },
+            { "type": "BELONGS", "label": "girandolle" },
+            { "type": "BELONGS", "label": "rotelle" },
+            { "type": "BELONGS", "label": "farfalle" },
+            { "type": "BELONGS", "label": "chifferi" },
+            { "type": "BELONGS", "label": "penne" }
+        ]
+        },
+        {
+          "type": "SUB_MENU",
+          "labelIdName": "category_order_l2_burger",
+          "children": [
+            {
+              "type": "BELONGS",
+              "label": "burger farmer",
+              "children": [
+                { "type": "PRICE", "price" : 1000 },
+                { "type": "OPTION_YES", "label": "cornichon", "children": [ { "type": "PRICE", "price" : 30 } ] },
+                { "type": "OPTION_YES", "label": "oignon", "children": [ { "type": "PRICE", "price" : 25 } ] },
+                {
+                  "type": "SUB_MENU",
+                  "children": [
+                    { "type": "OPTION_NO", "label": "mayonnaise" },
+                    { "type": "OPTION_NO", "label": "ketchup" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BELONGS",
+              "label": "burger cheese",
+              "children": [
+                { "type": "PRICE", "price" : 1200 },
+                {
+                  "type": "SUB_MENU",
+                  "children": [
+                    { "type": "OPTION_NO", "label": "mayonnaise", "children": [ { "type": "PRICE", "price" : -40 } ]  },
+                    { "type": "OPTION_NO", "label": "ketchup", "children": [ { "type": "PRICE", "price" : -15 } ]  }
+                  ]
+                },
+                { "type": "OPTION_YES", "label": "fromage"},
+                { "type": "OPTION_YES", "label": "viande" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "SUB_MENU",
+          "labelIdName": "category_order_l2_kebab",
+          "children": [
+            { "type": "PRICE", "price" : 800 },
+            {
+              "type": "BELONGS",
+              "label": "izmir kebab",
+              "children": [
+                { "type": "OPTION_NO", "label": "piment" },
+                { "type": "OPTION_NO", "label": "oignon" },
+                { "type": "OPTION_NO", "label": "chou" },
+                { "type": "OPTION_NO", "label": "sauce blanche" }
+              ]
+            },
+            {
+              "type": "BELONGS",
+              "label": "konia kebab",
+              "children": [
+                { "type": "OPTION_YES", "label": "poivron" },
+                { "type": "OPTION_YES", "label": "civette" },
+                { "type": "OPTION_YES", "label": "tomate" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "SUB_MENU",
+          "labelIdName": "category_order_l2_pizza",
+          "children": [
+            {
+              "type": "BELONGS",
+              "label": "pizza generic",
+              "hidden" : true,
+              "children": [
+                { "type": "PRICE", "price" : 100 },
+                { "type": "OPTION_YES", "label": "piment" },
+                { "type": "OPTION_YES", "label": "jambon" },
+                { "type": "OPTION_YES", "label": "lard" },
+                { "type": "OPTION_YES", "label": "merguez" },
+                { "type": "OPTION_YES", "label": "moules" },
+                { "type": "OPTION_YES", "label": "crevettes" }
+              ]
+            },
+            {
+              "type": "BELONGS",
+              "label": "babaloued",
+              "children": [
+                { "type": "PRICE", "price" : 1600 }
+              ]
+            },
+            {
+              "type": "BELONGS",
+              "label": "roma",
+              "link": "pizza generic",
+              "children": [
+                { "type": "PRICE", "price" : 1300 }
+              ]
+            },
+            {
+              "type": "BELONGS",
+              "label": "magarita",
+              "link": "pizza generic",
+              "children": [
+                { "type": "PRICE", "price" : 1400 }
+              ]
+            },
+            {
+              "type": "BELONGS",
+              "label": "vegan",
+              "link": "pizza generic",
+              "children": [
+                { "type": "PRICE", "price" : 1000 }
+              ]
+            },
+            {
+              "type": "BELONGS",
+              "label": "marine",
+              "link": "pizza generic",
+              "children": [
+                { "type": "PRICE", "price" : 1800 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "SUB_MENU",
+      "labelIdName": "category_order_l1_dessert",
+      "children": [
+        { "type": "PRICE", "price" : 300 },
+        { "type": "WORKPLACE", "labelIdName": "category_workplace_pastry", "noCheck": true },
+        { "type": "BELONGS", "label": "lactée" },
+        { "type": "BELONGS", "label": "glace" },
+        { "type": "BELONGS", "label": "fruit" },
+        { "type": "BELONGS", "label": "fleur" },
+        { "type": "BELONGS", "label": "légume" },
+        { "type": "BELONGS", "label": "graine" }
+      ]
+    },
+    {
+      "type": "SUB_MENU",
+      "labelIdName": "category_order_l1_drink",
+      "children": [
+        { "type": "WORKPLACE", "labelIdName": "category_workplace_bar", "noCheck": true },
+        {
+          "type": "SUB_MENU",
+          "labelIdName": "category_order_l2_alcohol",
+          "children": [
+            { "type": "PRICE", "price" : 1100 },
+            { "type": "BELONGS", "label": "whisky" },
+            { "type": "BELONGS", "label": "vodka" },
+            { "type": "BELONGS", "label": "rhum" },
+            { "type": "BELONGS", "label": "gin" },
+            { "type": "BELONGS", "label": "pastis" }
+          ]
+        },
+        {
+          "type": "SUB_MENU",
+          "labelIdName": "category_order_l2_beer",
+          "children": [
+            { "type": "PRICE", "price" : 350 },
+            { "type": "BELONGS", "label": "Biere d'Alsace" },
+            { "type": "BELONGS", "label": "Biere d'Allemagne" },
+            { "type": "BELONGS", "label": "Biere Belge" },
+            { "type": "BELONGS", "label": "Biere d'Irlande" },
+            { "type": "BELONGS", "label": "Biere d'Italie" },
+            { "type": "BELONGS", "label": "Biere d'Espagne" }
+          ]
+        },
+        {
+          "type": "SUB_MENU",
+          "labelIdName": "category_order_l2_wine",
+          "children": [
+            { "type": "PRICE", "price" : 500 },
+            { "type": "BELONGS", "label": "Vin du Bordelais" },
+            { "type": "BELONGS", "label": "Vin de Bourgogne" },
+            { "type": "BELONGS", "label": "Vinaigre d'Alsace" },
+            { "type": "BELONGS", "label": "Rosé de Provence" },
+            {
+              "type": "BELONGS",
+              "label": "Vin de paille du Jura",
+              "children": [
+                { "type": "PRICE", "price" : 2500 }
+              ]
+            },
+            {
+              "type": "BELONGS",
+              "label": "Champagne",
+              "children": [
+                { "type": "PRICE", "price" : 2500 }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "SUB_MENU",
+          "labelIdName": "category_order_l2_water",
+          "children": [
+            { "type": "PRICE", "price" : 200 },
+            { "type": "BELONGS", "label": "Grande eau sans bulle" },
+            { "type": "BELONGS", "label": "Petite eau sans bulle" },
+            { "type": "BELONGS", "label": "Grande eau 1/2 bulle" },
+            { "type": "BELONGS", "label": "Petite eau 1/2 bulle" },
+            { "type": "BELONGS", "label": "Grande eau avec bulle" },
+            { "type": "BELONGS", "label": "Petite eau avec bulle" }
+          ]
+        }
+      ]
+    }
+  ]
+}

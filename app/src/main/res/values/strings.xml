@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">Easy Waiter</string>
+    <string name="app_short">Waiter</string>
+
+    <string name="title_create">Create</string>
+    <string name="title_edit">Edit</string>
+    <string name="title_list">List</string>
+    <string name="title_tree">Tree</string>
+
+    <string name="title_home">Home</string>
+    <string name="title_orders">Orders</string>
+    <string name="title_bills">Bills</string>
+    <string name="title_reservations">Reservations</string>
+    <string name="title_reservation">Reservation</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_categories">Categories</string>
+    <string name="title_category">Category</string>
+    <string name="title_workplaces">Workplaces</string>
+    <string name="title_tables">Tables</string>
+    <string name="title_table">Table</string>
+
+    <string name="action_home">Home</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_orders">Orders</string>
+    <string name="action_workplaces">Places</string>
+    <string name="action_reservations">Res.</string>
+    <string name="action_bills">Bills</string>
+
+    <string name="table_all">All</string>
+    <string name="table_reserved_only">Reserved</string>
+    <string name="table_free_only">Free</string>
+
+    <string name="populate">Populate</string>
+    <string name="small">Small</string>
+    <string name="full">Full</string>
+    <string name="clear">Clear</string>
+    <string name="edit">Edit</string>
+    <string name="save">Save</string>
+    <string name="label">label</string>
+    <string name="database">Database</string>
+    <string name="categories">Categories</string>
+    <string name="translatables">Translatables</string>
+    <string name="tables">Tables</string>
+    <string name="name">name</string>
+    <string name="table_seatcount">Table seat count</string>
+    <string name="seatcount">seat count</string>
+    <string name="order">order</string>
+    <string name="now_in_day">current day</string>
+    <string name="reserved_by">%1$s : %2$s, %3$s, %4$d seats</string>
+    <string name="reserved_not">Not reserved</string>
+    <string name="relation">Relation</string>
+    <string name="option_yes">Options to add</string>
+    <string name="option_no">Options to remove</string>
+    <string name="all">all</string>
+    <string name="since">since</string>
+    <string name="table">table</string>
+    <string name="amount">%1$.2f €</string>
+    <string name="reservation_mode">Mode</string>
+    <string name="reservation_day">reservation day</string>
+    <string name="reservation_seatcount">reservation seat count</string>
+    <string name="table_name">Table name</string>
+
+    <string name="order_all">all</string>
+    <string name="order_processing">processing</string>
+    <string name="order_billing">billing</string>
+    <string name="order_payed">paid</string>
+
+    <string name="line_ready">ready</string>
+    <string name="cancelable">cancelable</string>
+    <string name="price">Price</string>
+    <string name="hidden">Hidden</string>
+    <string name="value_0">0 is not allowed</string>
+
+    <string name="kind_all">All</string>
+    <string name="kind_only_reserved">Only reserved</string>
+    <string name="kind_not_reserved">Not reserved</string>
+    <string name="kind_unfiltered">Unfiltered</string>
+    <string name="reservations_list">Reservation list</string>
+
+    <plurals name="seats">
+        <item quantity="zero"> No seat</item>
+        <item quantity="one"> %d seat</item>
+        <item quantity="other"> %1$d seats</item>
+    </plurals>
+</resources>

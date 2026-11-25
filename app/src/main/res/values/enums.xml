@@ -1,0 +1,71 @@
+<resources>
+    <string-array name="day_selector">
+        <item>All</item>
+        <item>Now</item>
+        <item>Cal</item>
+    </string-array>
+    <string-array name="reservation_modes">
+        <item> Here </item>
+        <item> Mail </item>
+        <item> Form </item>
+        <item> Phone </item>
+        <item> SMS </item>
+    </string-array>
+    <string-array name="order_selector">
+        <item>All</item>
+        <item>Billing</item>
+    </string-array>
+    <string-array name="table_short_state">
+        <item>All</item>
+        <item>Only reserved</item>
+    </string-array>
+    <string-array name="table_long_state">
+        <item>All</item>
+        <item>Only reserved</item>
+        <item>Not reserved</item>
+    </string-array>
+    <string-array name="seat_counts">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="category_types">
+        <item>sub</item>
+        <item>opt. add</item>
+        <item>opt. rem</item>
+        <item>belongs</item>
+        <item>workplace</item>
+        <item>price</item>
+    </string-array>
+    <string-array name="indicator_category_types">
+        <item></item>
+        <item></item>
+        <item>"+ "</item>
+        <item>"- "</item>
+        <item>"| "</item>
+        <item>"W "</item>
+        <item>"€ "</item>
+    </string-array>
+    <string-array name="line_state">
+        <item>taken</item>
+        <item>assigned</item>
+        <item>processing</item>
+        <item>ready</item>
+        <item>delivered</item>
+        <item>canceled</item>
+    </string-array>
+    <string-array name="order_state">
+        <item>taken</item>
+        <item>processing</item>
+        <item>billing</item>
+        <item>paid</item>
+        <item>canceled</item>
+    </string-array>
+</resources>

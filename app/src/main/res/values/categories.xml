@@ -1,0 +1,29 @@
+<resources>
+    <string name="category_order">Order</string>
+
+    <string name="category_order_l1_starter">Starter</string>
+    <string name="category_order_l1_main">Main</string>
+    <string name="category_order_l1_dessert">Dessert</string>
+    <string name="category_order_l1_drink">Drink</string>
+
+    <string name="category_order_l2_burger">Burger</string>
+    <string name="category_order_l2_pizza">Pizza</string>
+    <string name="category_order_l2_pasta">Pasta</string>
+    <string name="category_order_l2_sandwich">Sandwich</string>
+    <string name="category_order_l2_kebab">Kebab</string>
+
+    <string name="category_order_l2_alcohol">Alcohol</string>
+    <string name="category_order_l2_wine">Wine</string>
+    <string name="category_order_l2_beer">Beer</string>
+    <string name="category_order_l2_water">Water</string>
+
+    <string name="category_workplace_starter">Starter cook</string>
+    <string name="category_workplace_cook">Cook</string>
+    <string name="category_workplace_fish">Seafood cook</string>
+    <string name="category_workplace_meat">Meat cook</string>
+    <string name="category_workplace_sauce">Sauce cook</string>
+    <string name="category_workplace_fry">Fryer cook</string>
+    <string name="category_workplace_pastry">Pastry cook</string>
+    <string name="category_workplace_bar">Bartender</string>
+
+</resources>
