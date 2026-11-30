@@ -76,6 +76,9 @@
     <string name="kind_not_reserved">Not reserved</string>
     <string name="kind_unfiltered">Unfiltered</string>
     <string name="reservations_list">Reservation list</string>
+    <string name="workers">Workers</string>
+    <string name="cancel">Cancel</string>
+    <string name="cancel_all">Cancel All</string>
 
     <plurals name="seats">
         <item quantity="zero"> No seat</item>

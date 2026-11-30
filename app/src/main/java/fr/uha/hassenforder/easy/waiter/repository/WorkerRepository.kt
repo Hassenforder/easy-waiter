@@ -5,14 +5,18 @@ import fr.uha.hassenforder.easy.waiter.database.dao.LineDao
 import fr.uha.hassenforder.easy.waiter.database.dao.LineDao.LineUpdate
 import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao
 import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao.OrderUpdate
-import fr.uha.hassenforder.easy.waiter.model.Category
 import fr.uha.hassenforder.easy.waiter.dto.MealPrice
+import fr.uha.hassenforder.easy.waiter.model.Category
+import fr.uha.hassenforder.easy.waiter.notification.WaiterNotifier
+import fr.uha.hassenforder.easy.waiter.provider.WorkerProvider
 import java.util.TreeMap
 
 class WorkerRepository (
     private val orderDao: OrderDao,
     private val lineDao: LineDao,
     private val categoryDao: CategoryDao,
+    private val workerProvider: WorkerProvider,
+    private val notifier : WaiterNotifier,
 ) {
     fun getWorkerAllFullLinesWithout (orderId: Long) = lineDao.getWorkerAllFullLinesWithout(orderId)
 
@@ -71,6 +75,19 @@ class WorkerRepository (
         lineDao.assignAll(update)
     }
 
+    fun startAWorkplace(workplaceName : String, workplaceId: Long, orderId: Long) {
+        workerProvider.startAWorkplace (workplaceName, workplaceId, orderId)
+    }
+
+    fun startACashier(orderId: Long) {
+        workerProvider.startACashier (orderId)
+    }
+
+    fun createAndSendNotification(purpose: String, message: String) {
+        notifier.createAndSendNotification(purpose, message)
+    }
+
 //    fun updateStates(states : List<LineState>) = lineStateDao.update(states)
+
 
 }

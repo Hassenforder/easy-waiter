@@ -68,4 +68,13 @@
         <item>paid</item>
         <item>canceled</item>
     </string-array>
+    <string-array name="workinfo_stateValues">
+        <item>Enqueued</item>
+        <item>Running</item>
+        <item>Succeeded</item>
+        <item>Failed</item>
+        <item>Blocked</item>
+        <item>Cancelled</item>
+    </string-array>
+    <string name="workinfo_no_value">No info yet</string>
 </resources>

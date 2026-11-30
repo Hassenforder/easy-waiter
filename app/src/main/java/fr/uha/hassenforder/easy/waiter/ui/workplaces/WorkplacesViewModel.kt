@@ -33,7 +33,6 @@ import javax.inject.Inject
 @HiltViewModel
 class WorkplacesViewModel @Inject constructor (
     private val repository: WorkplaceRepository,
-    private val workManager: WorkManager,
     private val navigator: Navigator,
 ): ViewModel() {
 

@@ -1,19 +1,20 @@
 package fr.uha.hassenforder.easy.waiter.repository
 
 import androidx.room.withTransaction
+import fr.uha.hassenforder.easy.waiter.database.WaiterDatabase
 import fr.uha.hassenforder.easy.waiter.database.dao.CategoryDao
 import fr.uha.hassenforder.easy.waiter.database.dao.LineDao
-import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao
-import fr.uha.hassenforder.easy.waiter.database.WaiterDatabase
 import fr.uha.hassenforder.easy.waiter.database.dao.LineDao.LineUpdate
+import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao
 import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao.OrderUpdate
-import fr.uha.hassenforder.easy.waiter.model.Category
 import fr.uha.hassenforder.easy.waiter.dto.CategoryWithRelated
 import fr.uha.hassenforder.easy.waiter.dto.IFullLine
+import fr.uha.hassenforder.easy.waiter.model.Category
 import fr.uha.hassenforder.easy.waiter.model.Line
 import fr.uha.hassenforder.easy.waiter.model.LineOption
 import fr.uha.hassenforder.easy.waiter.model.Order
 import fr.uha.hassenforder.easy.waiter.model.Reservation
+import fr.uha.hassenforder.easy.waiter.provider.WorkerProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
@@ -25,6 +26,7 @@ class OrderRepository (
     private val orderDao: OrderDao,
     private val lineDao: LineDao,
     private val categoryDao: CategoryDao,
+    private val workerProvider: WorkerProvider,
 ){
     fun getRootCategory(resId : Int): Flow<Category?> {
         return categoryDao.getCategoryByResourceId(resId)
@@ -85,6 +87,10 @@ class OrderRepository (
             )
             lineDao.createOptions (optionIds.map { LineOption(oid=it, lid = lineId) } )
         }
+    }
+
+    suspend fun validateOrder (orderId : Long) {
+        workerProvider.startADispatcher(orderId)
     }
 
 }

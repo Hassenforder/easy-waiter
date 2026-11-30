@@ -11,8 +11,9 @@ import androidx.work.workDataOf
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import fr.uha.hassenforder.easy.waiter.database.dao.LineDao.LineUpdate
+import fr.uha.hassenforder.easy.waiter.model.Category
 import fr.uha.hassenforder.easy.waiter.model.Line
-import fr.uha.hassenforder.easy.waiter.notification.WaiterNotification
+import fr.uha.hassenforder.easy.waiter.notification.WaiterNotifier
 import fr.uha.hassenforder.easy.waiter.repository.WorkerRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -25,6 +26,7 @@ class WorkplaceWorker @AssistedInject constructor (
     private val repository: WorkerRepository,
 ) : CoroutineWorker(appContext, params) {
 
+
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
 
         val orderId = inputData.getLong(KEY_ORDER_ID, 0)
@@ -33,18 +35,17 @@ class WorkplaceWorker @AssistedInject constructor (
         try {
             val workplace = repository.getCategoryById(workplaceId)
             if (workplace == null) {
-                sendStatusNotification("unknown", "Unable to retrieve workplace ${workplaceId}")
+                notifyStatus(workplace, "Unable to retrieve workplace ${workplaceId}")
                 return@withContext Result.failure()
             }
-            val workplaceName = workplace.label.getText(applicationContext)
             if (orderId == 0L) {
-                sendStatusNotification(workplaceName, "Unable to process a null orderId")
+                notifyStatus(workplace, "Unable to process a null orderId")
                 return@withContext Result.failure()
             }
 
             val lines = repository.getWorkerAllFullLinesWithout(orderId, workplaceId)
             if (lines.isEmpty()) {
-                sendStatusNotification(workplaceName, "Failed to process orderId ${orderId} empty lines")
+                notifyStatus(workplace, "Failed to process orderId ${orderId} empty lines")
                 return@withContext Result.failure()
             }
             val order = lines[0]
@@ -68,7 +69,7 @@ class WorkplaceWorker @AssistedInject constructor (
             }
 
             sleep (random.getLong(2, 4))
-            sendStatusNotification(workplaceName, "order for table ${order.tableName} is ready")
+            notifyStatus(workplace, "order for table ${order.tableName} is ready")
 
             return@withContext Result.success()
         } catch (throwable: Throwable) {
@@ -78,14 +79,17 @@ class WorkplaceWorker @AssistedInject constructor (
 
     }
 
-    private fun sendStatusNotification(purpose : String, message: String) {
-        WaiterNotification(applicationContext).createAndSendNotification(purpose, message)
+    private fun notifyStatus(workplace : Category?, message: String) {
+        val workplaceName = workplace?.label?.getText(applicationContext) ?: NOTIFICATION_UNKNOWN_NAME
+        repository.createAndSendNotification(workplaceName, message)
     }
 
     companion object {
 
-        private const val KEY_ORDER_ID = "OrderId"
-        private const val KEY_WORKPLACE = "Workplace"
+        const val KEY_ORDER_ID = "OrderId"
+        const val KEY_WORKPLACE = "Workplace"
+
+        private const val NOTIFICATION_UNKNOWN_NAME = "Unknown workplace"
 
         fun enqueue (
             workManager : WorkManager,

@@ -11,7 +11,6 @@ import fr.uha.hassenforder.easy.android.ui.app.UITitleBuilder
 import fr.uha.hassenforder.easy.waiter.dto.IFullLine
 import fr.uha.hassenforder.easy.waiter.model.Order
 import fr.uha.hassenforder.easy.waiter.repository.WorkplaceRepository
-import fr.uha.hassenforder.easy.waiter.worker.DispatcherWorker
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,7 +28,6 @@ import javax.inject.Inject
 @HiltViewModel
 class ListBillsViewModel @Inject constructor (
     private val repository: WorkplaceRepository,
-    private val workManager: WorkManager,
     private val navigator: Navigator,
 ): ViewModel() {
 
@@ -121,7 +119,7 @@ class ListBillsViewModel @Inject constructor (
                     _nowDay.value = Instant.now()
             }
             is UIEvent.OnNowChanged -> _nowDay.value = uiEvent.newValue
-            is UIEvent.OnValidateOrder -> DispatcherWorker.enqueue(workManager, uiEvent.newValue)
+            is UIEvent.OnValidateOrder -> repository.validateOrder(uiEvent.newValue)
         }
     }
 

@@ -3,18 +3,13 @@ package fr.uha.hassenforder.easy.waiter.worker
 import android.content.Context
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
-import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import androidx.work.workDataOf
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao.OrderUpdate
 import fr.uha.hassenforder.easy.waiter.dto.FullLineWithOptions
 import fr.uha.hassenforder.easy.waiter.model.Line
 import fr.uha.hassenforder.easy.waiter.model.Order
-import fr.uha.hassenforder.easy.waiter.notification.WaiterNotification
 import fr.uha.hassenforder.easy.waiter.repository.WorkerRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -26,7 +21,6 @@ class CashierWorker @AssistedInject constructor (
     @Assisted appContext: Context,
     @Assisted params: WorkerParameters,
     private val repository: WorkerRepository,
-    private val workManager: WorkManager
 ) : CoroutineWorker(appContext, params) {
 
     private fun getOrder (lines : List<FullLineWithOptions>) : Order? {
@@ -47,7 +41,7 @@ class CashierWorker @AssistedInject constructor (
         val order = getOrder(lines)
         if (order == null) return
         if (! checkOrderIsReadyToBill(lines)) {
-            sendStatusNotification("Cashier", "Pending lines on orderId ${order.oid}")
+            notifyStatus("Pending lines on orderId ${order.oid}")
             return
         }
         val amount = lines.fold (0) { v, m -> v + m.line.lineAmount }
@@ -60,15 +54,15 @@ class CashierWorker @AssistedInject constructor (
 
         try {
             if (orderId == 0L) {
-                sendStatusNotification("Cashier", "Failed wrong orderId")
+                notifyStatus("Failed wrong orderId")
                 return@withContext Result.failure()
             }
             val lines = repository.getWorkerAllFullLinesWithOptions(orderId)
             if (lines.isEmpty()) {
-                sendStatusNotification("Cashier", "Failed orderId $orderId is empty")
+                notifyStatus("Failed orderId $orderId is empty")
                 return@withContext Result.failure()
             }
-            sendStatusNotification("Cashier", "Working on orderId $orderId")
+            notifyStatus("Working on orderId $orderId")
 
             val random = RandomSpread ()
 
@@ -84,26 +78,13 @@ class CashierWorker @AssistedInject constructor (
 
     }
 
-    private fun sendStatusNotification(purpose : String, message: String) {
-        WaiterNotification(applicationContext).createAndSendNotification(purpose, message)
+    private fun notifyStatus(message: String) {
+        repository.createAndSendNotification(NOTIFICATION_NAME, message)
     }
 
     companion object {
-
-        private const val KEY_ORDER_ID = "OrderId"
-        private const val WORKPLACE_NAME = "Cashier"
-
-        fun enqueue (workManager : WorkManager, orderId : Long) {
-            val data = workDataOf(KEY_ORDER_ID to orderId)
-            val workRequest = OneTimeWorkRequestBuilder<CashierWorker>().setInputData(data).build()
-            val continuation = workManager.beginUniqueWork(
-                WORKPLACE_NAME,
-                ExistingWorkPolicy.REPLACE,
-                workRequest
-            )
-            continuation.enqueue()
-        }
-
+        const val KEY_ORDER_ID = "OrderId"
+        private const val NOTIFICATION_NAME = "Cashier"
     }
 
 }

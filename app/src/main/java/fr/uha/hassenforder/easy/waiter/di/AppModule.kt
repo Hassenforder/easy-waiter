@@ -17,6 +17,8 @@ import fr.uha.hassenforder.easy.waiter.database.dao.TableDao
 import fr.uha.hassenforder.easy.waiter.database.WaiterDatabase
 import fr.uha.hassenforder.easy.waiter.navigation.GreetingDestination
 import fr.uha.hassenforder.easy.waiter.navigation.rootNavGraph
+import fr.uha.hassenforder.easy.waiter.notification.WaiterNotifier
+import fr.uha.hassenforder.easy.waiter.provider.WorkerProvider
 import fr.uha.hassenforder.easy.waiter.repository.CategoryRepository
 import fr.uha.hassenforder.easy.waiter.repository.OrderRepository
 import fr.uha.hassenforder.easy.waiter.repository.ReservationRepository
@@ -44,8 +46,20 @@ object AppModule {
 
     @Singleton
     @Provides
+    fun provideWaiterNotifier(@ApplicationContext context: Context): WaiterNotifier =
+        WaiterNotifier(context)
+
+    @Singleton
+    @Provides
     fun provideWorkManager(@ApplicationContext context: Context): WorkManager =
         WorkManager.getInstance(context)
+
+    @Singleton
+    @Provides
+    fun provideWorkerProvider(
+        ioDispatcher: CoroutineDispatcher,
+        workManager : WorkManager
+    ) = WorkerProvider(ioDispatcher, workManager)
 
     @Singleton
     @Provides
@@ -85,7 +99,8 @@ object AppModule {
         dispatcher: CoroutineDispatcher,
         @ApplicationContext context: Context,
         db : WaiterDatabase,
-    ) = SettingsRepository(dispatcher, context, db)
+        workerProvider: WorkerProvider,
+    ) = SettingsRepository(dispatcher, context, db, workerProvider)
 
     @Singleton
     @Provides
@@ -116,7 +131,8 @@ object AppModule {
         orderDao: OrderDao,
         lineDao: LineDao,
         categoryDao: CategoryDao,
-    ) = OrderRepository(dispatcher, db, orderDao, lineDao, categoryDao)
+        workerProvider: WorkerProvider,
+    ) = OrderRepository(dispatcher, db, orderDao, lineDao, categoryDao, workerProvider)
 
     @Singleton
     @Provides
@@ -124,7 +140,9 @@ object AppModule {
         orderDao: OrderDao,
         lineDao: LineDao,
         categoryDao: CategoryDao,
-    ) = WorkerRepository(orderDao, lineDao, categoryDao)
+        workerProvider: WorkerProvider,
+        notifier: WaiterNotifier,
+    ) = WorkerRepository(orderDao, lineDao, categoryDao, workerProvider, notifier)
 
     @Singleton
     @Provides
@@ -132,6 +150,7 @@ object AppModule {
         dispatcher: CoroutineDispatcher,
         lineDao: LineDao,
         categoryDao: CategoryDao,
-    ) = WorkplaceRepository(dispatcher, lineDao, categoryDao)
+        workerProvider: WorkerProvider,
+    ) = WorkplaceRepository(dispatcher, lineDao, categoryDao, workerProvider)
 
 }

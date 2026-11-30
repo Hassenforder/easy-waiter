@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import fr.uha.hassenforder.easy.waiter.R
 
-class WaiterNotification (val context : Context)
+class WaiterNotifier (val context : Context)
 {
     fun createAndSendNotification (purpose : String, message : String) {
         val notification = createNotification(purpose, message)

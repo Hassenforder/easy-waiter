@@ -8,6 +8,7 @@ import fr.uha.hassenforder.easy.waiter.model.CCAType
 import fr.uha.hassenforder.easy.waiter.dto.IFullLine
 import fr.uha.hassenforder.easy.waiter.model.Line
 import fr.uha.hassenforder.easy.waiter.model.Order
+import fr.uha.hassenforder.easy.waiter.provider.WorkerProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
@@ -18,6 +19,7 @@ class WorkplaceRepository (
     private val dispatcher: CoroutineDispatcher,
     private val lineDao: LineDao,
     private val categoryDao: CategoryDao,
+    private val workerProvider: WorkerProvider
 ){
 
     fun getWorkplaces () : Flow<List<AssociatedCategory>> {
@@ -63,5 +65,10 @@ class WorkplaceRepository (
     suspend fun update(update: List<LineUpdate.State>) = withContext(dispatcher) {
         lineDao.updateAll(update)
     }
+
+    suspend fun validateOrder(orderId: Long) {
+        workerProvider.startADispatcher(orderId)
+    }
+
 
 }

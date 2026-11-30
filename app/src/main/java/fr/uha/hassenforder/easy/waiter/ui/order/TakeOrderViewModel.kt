@@ -1,8 +1,8 @@
 package fr.uha.hassenforder.easy.waiter.ui.order
 
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.work.WorkManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import fr.uha.hassenforder.easy.android.flow.Result
 import fr.uha.hassenforder.easy.android.navigation.Navigator
@@ -12,15 +12,14 @@ import fr.uha.hassenforder.easy.waiter.R
 import fr.uha.hassenforder.easy.waiter.database.dao.LineDao.LineUpdate
 import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao.OrderUpdate
 import fr.uha.hassenforder.easy.waiter.dto.AssociatedCategory
-import fr.uha.hassenforder.easy.waiter.model.CCAType
-import fr.uha.hassenforder.easy.waiter.model.CategoryCategoryAssociation
 import fr.uha.hassenforder.easy.waiter.dto.CategoryWithRelated
 import fr.uha.hassenforder.easy.waiter.dto.IFullLine
+import fr.uha.hassenforder.easy.waiter.model.CCAType
+import fr.uha.hassenforder.easy.waiter.model.CategoryCategoryAssociation
 import fr.uha.hassenforder.easy.waiter.model.Order
 import fr.uha.hassenforder.easy.waiter.repository.OrderRepository
 import fr.uha.hassenforder.easy.waiter.ui.CategoryTree
 import fr.uha.hassenforder.easy.waiter.ui.FetchState
-import fr.uha.hassenforder.easy.waiter.worker.DispatcherWorker
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,14 +32,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
-import androidx.compose.runtime.Immutable
 import javax.inject.Inject
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class TakeOrderViewModel @Inject constructor (
     private val repository: OrderRepository,
-    private val workManager: WorkManager,
     private val navigator: Navigator,
 ): ViewModel() {
 
@@ -155,25 +152,25 @@ class TakeOrderViewModel @Inject constructor (
         repository.createLineWithOptions(_orderId.value, mealId, optionIds, fullPrice)
     }
 
-    private fun cancel(order : Order) = viewModelScope.launch {
+    private fun cancelOrder(order : Order) = viewModelScope.launch {
         repository.update(OrderUpdate.State(order.oid, Order.OrderState.CANCELED))
     }
 
-    private fun cancel(iLine : IFullLine) = viewModelScope.launch {
+    private fun cancelLine(iLine : IFullLine) = viewModelScope.launch {
         repository.update(LineUpdate.Cancel(iLine.getLid()))
     }
 
-    private fun validate(orderId : Long) = viewModelScope.launch {
-        DispatcherWorker.enqueue(workManager, orderId)
+    private fun validateOrder(orderId : Long) = viewModelScope.launch {
+        repository.validateOrder(orderId)
     }
 
     fun send (uiEvent : UIEvent) = viewModelScope.launch {
         when (uiEvent) {
             is UIEvent.OnBack -> navigator.navigateUp()
-            is UIEvent.OnCancelOrder -> cancel(uiEvent.newValue)
-            is UIEvent.OnCancelLine -> cancel(uiEvent.newValue)
+            is UIEvent.OnCancelOrder -> cancelOrder(uiEvent.newValue)
+            is UIEvent.OnCancelLine -> cancelLine(uiEvent.newValue)
             is UIEvent.OnAddLine -> addLine(uiEvent.category, uiEvent.options)
-            is UIEvent.OnValidateOrder -> validate(uiEvent.newValue)
+            is UIEvent.OnValidateOrder -> validateOrder(uiEvent.newValue)
         }
     }
 
