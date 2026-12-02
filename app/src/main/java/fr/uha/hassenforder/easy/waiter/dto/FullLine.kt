@@ -10,11 +10,13 @@ import fr.uha.hassenforder.easy.waiter.model.LineOption
 import fr.uha.hassenforder.easy.waiter.model.Order
 import java.time.Instant
 import androidx.compose.runtime.Immutable
+import fr.uha.hassenforder.easy.waiter.model.LineState
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 
 class MinimalOrder (
     val oid : Long,
     val day : Instant,
-    val orderState : Order.OrderState,
+    val orderState : OrderState,
     val amount : Int,
     val tableName : String,
 )
@@ -22,7 +24,7 @@ class MinimalOrder (
 class MinimalLine (
     val oid : Long,
     val lid : Long,
-    val state : Line.State,
+    val state : LineState,
     val amount : Int,
     val mealId : Long,
     val meal : FlexibleText,
@@ -36,7 +38,7 @@ interface IFullLine {
     @Ignore
     fun getLid() : Long
     @Ignore
-    fun getState() : Line.State
+    fun getState() : LineState
     @Ignore
     fun getMinimalLine() : MinimalLine
     @Ignore
@@ -71,7 +73,7 @@ class FullLineWithOptions (
     }
 
     @Ignore
-    override fun getState(): Line.State {
+    override fun getState(): LineState {
         return line.state
     }
 
@@ -112,7 +114,7 @@ class FullLineWithoutOptions (
     }
 
     @Ignore
-    override fun getState(): Line.State {
+    override fun getState(): LineState {
         return line.state
     }
 

@@ -17,6 +17,7 @@ import fr.uha.hassenforder.easy.waiter.dto.IFullLine
 import fr.uha.hassenforder.easy.waiter.model.CCAType
 import fr.uha.hassenforder.easy.waiter.model.CategoryCategoryAssociation
 import fr.uha.hassenforder.easy.waiter.model.Order
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 import fr.uha.hassenforder.easy.waiter.repository.OrderRepository
 import fr.uha.hassenforder.easy.waiter.ui.CategoryTree
 import fr.uha.hassenforder.easy.waiter.ui.FetchState
@@ -122,7 +123,7 @@ class TakeOrderViewModel @Inject constructor (
             if (it.isNotEmpty()) {
                 _orderId.value = it[0].oid
             } else {
-                _orderId.value = repository.create(Order(oid=0, tid=tid, orderState =Order.OrderState.TAKEN, orderAmount =  0, day= now))
+                _orderId.value = repository.create(Order(oid=0, tid=tid, orderState = OrderState.TAKEN, orderAmount =  0, day= now))
             }
         }
     }
@@ -153,7 +154,7 @@ class TakeOrderViewModel @Inject constructor (
     }
 
     private fun cancelOrder(order : Order) = viewModelScope.launch {
-        repository.update(OrderUpdate.State(order.oid, Order.OrderState.CANCELED))
+        repository.update(OrderUpdate.State(order.oid, OrderState.CANCELED))
     }
 
     private fun cancelLine(iLine : IFullLine) = viewModelScope.launch {

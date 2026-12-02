@@ -11,6 +11,7 @@ import fr.uha.hassenforder.easy.waiter.model.CCAType
 import fr.uha.hassenforder.easy.waiter.model.Category
 import fr.uha.hassenforder.easy.waiter.model.CategoryCategoryAssociation
 import fr.uha.hassenforder.easy.waiter.model.Reservation
+import fr.uha.hassenforder.easy.waiter.model.ReservationMode
 import fr.uha.hassenforder.easy.waiter.model.Table
 import java.io.IOException
 import java.io.InputStreamReader
@@ -618,16 +619,16 @@ class FeedDatabase (
         return result
     }
 
-    private fun modeList () : List<Reservation.Mode> {
-        val result = mutableListOf<Reservation.Mode>()
-        result.add(Reservation.Mode.BY_FORM)
-        result.add(Reservation.Mode.BY_FORM)
-        result.add(Reservation.Mode.BY_MAIL)
-        result.add(Reservation.Mode.BY_PHONE)
-        result.add(Reservation.Mode.BY_PHONE)
-        result.add(Reservation.Mode.BY_TEXT)
-        result.add(Reservation.Mode.INPLACE)
-        result.add(Reservation.Mode.INPLACE)
+    private fun modeList () : List<ReservationMode> {
+        val result = mutableListOf<ReservationMode>()
+        result.add(ReservationMode.BY_FORM)
+        result.add(ReservationMode.BY_FORM)
+        result.add(ReservationMode.BY_MAIL)
+        result.add(ReservationMode.BY_PHONE)
+        result.add(ReservationMode.BY_PHONE)
+        result.add(ReservationMode.BY_TEXT)
+        result.add(ReservationMode.INPLACE)
+        result.add(ReservationMode.INPLACE)
         return result
     }
 

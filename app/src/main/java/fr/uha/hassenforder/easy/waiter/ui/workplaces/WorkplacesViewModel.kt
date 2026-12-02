@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.util.TreeMap
 import androidx.compose.runtime.Immutable
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import javax.inject.Inject
 
 @HiltViewModel
@@ -81,12 +82,12 @@ class WorkplacesViewModel @Inject constructor (
                 if (it.forth == 0L) {
                     when(it.third) {
                         Kind.ALL -> repository.getAllFullLinesWithoutAt(it.second)
-                        Kind.ONLY_READY -> repository.getAllFullLinesWithoutAtInLineState(it.second, Line.State.READY)
+                        Kind.ONLY_READY -> repository.getAllFullLinesWithoutAtInLineState(it.second, LineState.READY)
                     }
                 } else {
                     when(it.third) {
                         Kind.ALL -> repository.getFullLinesWithoutForWorkplaceAt(it.forth, it.second)
-                        Kind.ONLY_READY -> repository.getFullLinesWithoutForWorkplaceAtInLineState(it.forth, it.second, Line.State.READY)
+                        Kind.ONLY_READY -> repository.getFullLinesWithoutForWorkplaceAtInLineState(it.forth, it.second, LineState.READY)
                     }
                 }
             }
@@ -142,6 +143,14 @@ class WorkplacesViewModel @Inject constructor (
         data class OnDeliverLines(val newValue: List<IFullLine>) : UIEvent()
     }
 
+    private fun cancel(iLine : IFullLine) = viewModelScope.launch {
+        repository.update(LineUpdate.Cancel(iLine.getLid()))
+    }
+
+    private fun deliver(lines : List<IFullLine>) = viewModelScope.launch {
+        repository.update(lines.filter { it.getState() == LineState.READY }.map { LineUpdate.State(it.getLid(), LineState.DELIVERED) })
+    }
+
     fun send (uiEvent : UIEvent) = viewModelScope.launch {
         when (uiEvent) {
             UIEvent.OnBack -> navigator.navigateUp()
@@ -159,12 +168,5 @@ class WorkplacesViewModel @Inject constructor (
         }
     }
 
-    private fun cancel(iLine : IFullLine) = viewModelScope.launch {
-        repository.update(LineUpdate.Cancel(iLine.getLid()))
-    }
-
-    private fun deliver(lines : List<IFullLine>) = viewModelScope.launch {
-        repository.update(lines.filter { it.getState() == Line.State.READY }.mapNotNull { LineUpdate.State(it.getLid(), Line.State.DELIVERED) })
-    }
 
 }

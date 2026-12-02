@@ -26,14 +26,6 @@ data class Order (
 
 ) : Timable {
 
-    enum class OrderState {
-        TAKEN,
-        PROCESSING,
-        BILLING,
-        PAYED,
-        CANCELED,
-    }
-
     override fun getCreatedDate(): Instant? {
         return orderCreatedDate
     }

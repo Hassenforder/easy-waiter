@@ -10,7 +10,9 @@ import fr.uha.hassenforder.easy.waiter.database.dao.LineDao.LineUpdate
 import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao.OrderUpdate
 import fr.uha.hassenforder.easy.waiter.dto.IFullLine
 import fr.uha.hassenforder.easy.waiter.model.Line
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import fr.uha.hassenforder.easy.waiter.model.Order
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 import fr.uha.hassenforder.easy.waiter.repository.WorkerRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,12 +29,12 @@ class DispatcherWorker @AssistedInject constructor (
     private fun processTaken (lines : List<IFullLine>, order : Order, tableName : String) : Boolean {
 
         var todo = false
-        if (order.orderState == Order.OrderState.TAKEN) {
-            repository.assignAll(OrderUpdate.State(order.oid, Order.OrderState.PROCESSING))
+        if (order.orderState == OrderState.TAKEN) {
+            repository.assignAll(OrderUpdate.State(order.oid, OrderState.PROCESSING))
             todo = true
         }
 
-        val takenOnly = lines.filter { it.getState() == Line.State.TAKEN }
+        val takenOnly = lines.filter { it.getState() == LineState.TAKEN }
 
         val mealBindings = repository.getMealWorkerBindings(takenOnly.map { it.getMinimalLine().mealId })
 
@@ -51,9 +53,9 @@ class DispatcherWorker @AssistedInject constructor (
 
     @Suppress("unused")
     private fun processBilling (lines : List<IFullLine>, order : Order, tableName : String) : Boolean {
-        if (order.orderState != Order.OrderState.PROCESSING) return false
+        if (order.orderState != OrderState.PROCESSING) return false
         val states = lines.groupBy { it.getState() }
-        val trouble = states.keys.filter { it != Line.State.CANCELED && it != Line.State.DELIVERED }
+        val trouble = states.keys.filter { it != LineState.CANCELED && it != LineState.DELIVERED }
         val empty = trouble.isEmpty()
         if (! empty) {
             notifyStatus("Pending lines on table ${tableName}, order ${order.oid}")
@@ -65,8 +67,8 @@ class DispatcherWorker @AssistedInject constructor (
 
     @Suppress("unused")
     private fun processPayment (lines : List<IFullLine>, order : Order, tableName : String) : Boolean {
-        if (order.orderState != Order.OrderState.BILLING) return false
-        repository.assignAll(OrderUpdate.State(order.oid, orderState = Order.OrderState.PAYED))
+        if (order.orderState != OrderState.BILLING) return false
+        repository.assignAll(OrderUpdate.State(order.oid, orderState = OrderState.PAYED))
         return true
     }
 

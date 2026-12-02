@@ -6,6 +6,7 @@ import androidx.room.Update
 import fr.uha.hassenforder.easy.android.database.dao.SmartDao
 import fr.uha.hassenforder.easy.waiter.model.Reservation
 import fr.uha.hassenforder.easy.waiter.dto.TableWithReservation
+import fr.uha.hassenforder.easy.waiter.model.ReservationMode
 import kotlinx.coroutines.flow.Flow
 import java.time.Instant
 
@@ -14,7 +15,7 @@ abstract class ReservationDao : SmartDao<Reservation>() {
 
     sealed class ReservationUpdate (val reservationUpdatedDate: Instant = Instant.now()) {
         //    data class ReservationManagementState(val tid : Long, val management: ManagementState) : ReservationUpdateDTO()
-        data class Mode(val rid : Long, val mode : Reservation.Mode) : ReservationUpdate()
+        data class Mode(val rid : Long, val mode : ReservationMode) : ReservationUpdate()
         data class CustomerName(val rid : Long, val customerName : String) : ReservationUpdate()
         data class Seats(val rid : Long, val seats : Int) : ReservationUpdate()
     }

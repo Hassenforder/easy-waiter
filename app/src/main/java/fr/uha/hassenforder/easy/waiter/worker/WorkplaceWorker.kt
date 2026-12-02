@@ -13,6 +13,7 @@ import dagger.assisted.AssistedInject
 import fr.uha.hassenforder.easy.waiter.database.dao.LineDao.LineUpdate
 import fr.uha.hassenforder.easy.waiter.model.Category
 import fr.uha.hassenforder.easy.waiter.model.Line
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import fr.uha.hassenforder.easy.waiter.notification.WaiterNotifier
 import fr.uha.hassenforder.easy.waiter.repository.WorkerRepository
 import kotlinx.coroutines.Dispatchers
@@ -54,18 +55,18 @@ class WorkplaceWorker @AssistedInject constructor (
             sleep (random.getLong(3, 6))
 
             // Processing not ready yet -> done ASAP
-            repository.updateAll(lines.filter { it.getState() == Line.State.PROCESSING }.map { LineUpdate.State(it.line.lid, Line.State.READY) })
+            repository.updateAll(lines.filter { it.getState() == LineState.PROCESSING }.map { LineUpdate.State(it.line.lid, LineState.READY) })
 
             // Assigned take a little bit time
-            val assignedOnly = lines.filter { it.getState() == Line.State.ASSIGNED }
+            val assignedOnly = lines.filter { it.getState() == LineState.ASSIGNED }
 
-            repository.updateAll(assignedOnly.map { LineUpdate.State(it.line.lid, Line.State.PROCESSING) })
+            repository.updateAll(assignedOnly.map { LineUpdate.State(it.line.lid, LineState.PROCESSING) })
 
             sleep (random.getLong(3, 7))
 
             assignedOnly.forEach {
                 sleep (random.getLong(2, 4))
-                repository.assignAll(LineUpdate.State(it.line.lid, Line.State.READY))
+                repository.assignAll(LineUpdate.State(it.line.lid, LineState.READY))
             }
 
             sleep (random.getLong(2, 4))

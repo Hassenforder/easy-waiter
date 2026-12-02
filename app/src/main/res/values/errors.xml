@@ -31,7 +31,8 @@
 
     <string name="reservation_seat_at_least_one">At least one customer</string>
     <string name="reservation_seat_exceeds_table">table cannot accept all customers</string>
-    <string name="reservation_mode_no_set">No value yet</string>
+    <string name="reservation_mode_not_set">No value yet</string>
+    <string name="reservation_mode_is_cancelled">This reservation is cancelled</string>
     <string name="reservation_day_must_set">Reservation day must set</string>
 
 </resources>

@@ -64,6 +64,7 @@
     <string-array name="order_state">
         <item>taken</item>
         <item>processing</item>
+        <item>delivered</item>
         <item>billing</item>
         <item>paid</item>
         <item>canceled</item>

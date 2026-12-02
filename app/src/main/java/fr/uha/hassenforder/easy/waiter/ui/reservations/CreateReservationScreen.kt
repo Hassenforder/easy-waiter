@@ -9,6 +9,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.uha.hassenforder.easy.android.ui.screen.StateScreen
 import fr.uha.hassenforder.easy.waiter.R
 import fr.uha.hassenforder.easy.waiter.model.Reservation
+import fr.uha.hassenforder.easy.waiter.model.ReservationMode
 import java.time.Instant
 
 @Composable
@@ -23,7 +24,7 @@ fun CreateReservationScreen (
     LaunchedEffect(Unit) {
         vm.uiTitleBuilder.setScreenNameId(R.string.title_create)
         vm.uiTitleBuilder.setDefaultDocumentName(defaultDocumentName)
-        val reservation = Reservation (0, tableId, Reservation.Mode.INPLACE,"", day, 1)
+        val reservation = Reservation (0, tableId, ReservationMode.INPLACE,"", day, 1)
         vm.create(reservation)
     }
 

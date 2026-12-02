@@ -15,7 +15,7 @@ data class Line (
     @PrimaryKey(autoGenerate = true)
     val lid : Long = 0,
 
-    val state : State,
+    val state : LineState,
     val assignedTo : Long? = null,
 
     // Order id
@@ -33,15 +33,6 @@ data class Line (
 ) : Timable {
     @Ignore
     val key = orderId * 1000000 + lid
-
-    enum class State {
-        TAKEN,
-        ASSIGNED,
-        PROCESSING,
-        READY,
-        DELIVERED,
-        CANCELED,
-    }
 
     override fun getCreatedDate(): Instant? {
         return lineCreatedDate

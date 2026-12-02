@@ -9,7 +9,9 @@ import dagger.assisted.AssistedInject
 import fr.uha.hassenforder.easy.waiter.database.dao.OrderDao.OrderUpdate
 import fr.uha.hassenforder.easy.waiter.dto.FullLineWithOptions
 import fr.uha.hassenforder.easy.waiter.model.Line
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import fr.uha.hassenforder.easy.waiter.model.Order
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 import fr.uha.hassenforder.easy.waiter.repository.WorkerRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -25,15 +27,15 @@ class CashierWorker @AssistedInject constructor (
 
     private fun getOrder (lines : List<FullLineWithOptions>) : Order? {
         val order = lines[0].order
-        if (order.orderState != Order.OrderState.PROCESSING) return null
+        if (order.orderState != OrderState.PROCESSING) return null
         return order
     }
 
     private fun checkOrderIsReadyToBill (lines : List<FullLineWithOptions>) : Boolean {
         val states = lines.groupBy { it.getState() }
         var count = 0
-        count += states[Line.State.CANCELED]?.size ?: 0
-        count += states[Line.State.DELIVERED]?.size ?: 0
+        count += states[LineState.CANCELED]?.size ?: 0
+        count += states[LineState.DELIVERED]?.size ?: 0
         return count == lines.size
     }
 

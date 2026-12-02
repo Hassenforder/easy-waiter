@@ -17,6 +17,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.Immutable
+import fr.uha.hassenforder.easy.waiter.model.ReservationMode
 import javax.inject.Inject
 
 @HiltViewModel
@@ -76,7 +77,7 @@ class ReservationViewModel @Inject constructor (
 
     sealed class UIEvent {
         data object OnBack : UIEvent()
-        data class ModeChanged(val newValue: Reservation.Mode): UIEvent()
+        data class ModeChanged(val newValue: ReservationMode): UIEvent()
         data class CustomerNameChanged(val newValue: String): UIEvent()
         data class ReservationSeatCountChanged(val newValue: Int): UIEvent()
     }

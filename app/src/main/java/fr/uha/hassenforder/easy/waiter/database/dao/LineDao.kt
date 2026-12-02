@@ -11,7 +11,9 @@ import fr.uha.hassenforder.easy.waiter.dto.FullLineWithOptions
 import fr.uha.hassenforder.easy.waiter.dto.FullLineWithoutOptions
 import fr.uha.hassenforder.easy.waiter.model.Line
 import fr.uha.hassenforder.easy.waiter.model.LineOption
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import fr.uha.hassenforder.easy.waiter.model.Order
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 import kotlinx.coroutines.flow.Flow
 import java.time.Instant
 
@@ -19,9 +21,9 @@ import java.time.Instant
 abstract class LineDao : SmartDao<Line>() {
 
     sealed class LineUpdate (val lineUpdatedDate: Instant = Instant.now()) {
-        data class State(val lid : Long, val state : Line.State) : LineUpdate()
-        data class AssignedTo(val lid : Long, val assignedTo : Long?, val state : Line.State = Line.State.ASSIGNED) : LineUpdate()
-        data class Cancel(val lid : Long, val assignedTo : Long? = null, val state : Line.State = Line.State.CANCELED) : LineUpdate()
+        data class State(val lid : Long, val state : LineState) : LineUpdate()
+        data class AssignedTo(val lid : Long, val assignedTo : Long?, val state : LineState = LineState.ASSIGNED) : LineUpdate()
+        data class Cancel(val lid : Long, val assignedTo : Long? = null, val state : LineState = LineState.CANCELED) : LineUpdate()
     }
 
 // getters without Options
@@ -70,7 +72,7 @@ abstract class LineDao : SmartDao<Line>() {
                 " ON O.tid = T.tid " +
                 " WHERE L.state = :lineState"
     )
-    abstract fun getAllFullLinesWithoutAtInLineState(day : Instant, lineState : Line.State): Flow<List<FullLineWithoutOptions>>
+    abstract fun getAllFullLinesWithoutAtInLineState(day : Instant, lineState : LineState): Flow<List<FullLineWithoutOptions>>
 
     @Transaction
     @Query(
@@ -85,7 +87,7 @@ abstract class LineDao : SmartDao<Line>() {
                 " INNER JOIN tables AS T " +
                 " ON O.tid = T.tid "
     )
-    abstract fun getAllFullLinesWithoutAtInOrderState(day : Instant, state : Order.OrderState): Flow<List<FullLineWithoutOptions>>
+    abstract fun getAllFullLinesWithoutAtInOrderState(day : Instant, state : OrderState): Flow<List<FullLineWithoutOptions>>
 
     @Transaction
     @Query(
@@ -148,7 +150,7 @@ abstract class LineDao : SmartDao<Line>() {
                 " ON O.tid = T.tid " +
                 " WHERE L.assignedTo = :wid AND L.state = :lineState"
     )
-    abstract fun getFullLinesWithoutForWorkplaceAtInLineState(wid : Long, day : Instant, lineState : Line.State): Flow<List<FullLineWithoutOptions>>
+    abstract fun getFullLinesWithoutForWorkplaceAtInLineState(wid : Long, day : Instant, lineState : LineState): Flow<List<FullLineWithoutOptions>>
 
 // getters with Options
 

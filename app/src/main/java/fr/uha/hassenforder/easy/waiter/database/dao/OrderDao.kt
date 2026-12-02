@@ -5,7 +5,7 @@ import androidx.room.Query
 import androidx.room.Update
 import fr.uha.hassenforder.easy.android.database.dao.SmartDao
 import fr.uha.hassenforder.easy.waiter.model.Order
-import fr.uha.hassenforder.easy.waiter.model.Order.OrderState
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 import kotlinx.coroutines.flow.Flow
 import java.time.Instant
 

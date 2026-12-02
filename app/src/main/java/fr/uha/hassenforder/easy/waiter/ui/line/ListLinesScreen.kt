@@ -42,7 +42,7 @@ import fr.uha.hassenforder.easy.waiter.dto.IFullLine
 import fr.uha.hassenforder.easy.waiter.model.Line
 import fr.uha.hassenforder.easy.waiter.dto.MinimalLine
 import fr.uha.hassenforder.easy.waiter.dto.MinimalOrder
-import fr.uha.hassenforder.easy.waiter.model.Order
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import java.time.Duration
 import java.time.Instant
 
@@ -91,7 +91,7 @@ fun ListLinesScreen(
     day : Instant,
     properties: ListLinesProperties, //= ListLinesProperties(),
     onCancelLine : ((IFullLine) -> Unit)? = null,
-    onProcessLines : ((Long, List<IFullLine>) -> Unit)? = null,
+    onProcessOrder : ((Long, List<IFullLine>) -> Unit)? = null,
 ) {
     val scrollState = rememberLazyListState()
     val expendedOrders = remember { mutableStateListOf<Long>() }
@@ -104,33 +104,24 @@ fun ListLinesScreen(
         ) { item, backgroundColor ->
             when (item) {
             is Item.LineItem -> {
-                val isCancelable = onCancelLine != null && item.line.state == Line.State.TAKEN
+                val isCancelable = onCancelLine != null && item.line.state == LineState.TAKEN
                 SwipeableItem(
                     allowDelete = { isCancelable },
                     onDelete = { if (onCancelLine != null) onCancelLine(item.original) },
                 ) {
-                    LineItem(item.line, isCancelable, day, backgroundColor)
+                    LineItem(item.line,  day, isCancelable,backgroundColor)
                 }
             }
             is Item.OrderItem -> {
                     val orderId = item.order.oid
-                    val nextState = if (onProcessLines != null) {
-                        when (item.order.orderState) {
-                        Order.OrderState.TAKEN -> Order.OrderState.PROCESSING.ordinal
-                        Order.OrderState.PROCESSING -> Order.OrderState.BILLING.ordinal
-                        Order.OrderState.BILLING -> Order.OrderState.PAYED.ordinal
-                        Order.OrderState.PAYED -> null
-                        Order.OrderState.CANCELED -> null
-                        }
-                    } else null
                     val isExpanded = properties.initial.isExpanded(expendedOrders.contains(orderId))
                     SwipeableItem(
-                        allowEdit = { onProcessLines != null },
-                        onEdit = { if (onProcessLines != null) onProcessLines(orderId, lines.filter { it.getOid() == orderId }) },
+                        allowEdit = { onProcessOrder != null },
+                        onEdit = { if (onProcessOrder != null) onProcessOrder(orderId, lines.filter { it.getOid() == orderId }) },
                     ) {
                         Column {
                             HorizontalDivider(color = MaterialTheme.colorScheme.onBackground)
-                            OrderItem(item.order, nextState, day, isExpanded, { if (expendedOrders.contains(orderId)) expendedOrders.remove(orderId) else expendedOrders.add(orderId) }, backgroundColor)
+                            OrderItem(item.order, day, isExpanded, { if (expendedOrders.contains(orderId)) expendedOrders.remove(orderId) else expendedOrders.add(orderId) }, backgroundColor)
                             HorizontalDivider(color = MaterialTheme.colorScheme.onBackground)
                         }
                     }
@@ -143,7 +134,6 @@ fun ListLinesScreen(
 @Composable
 private fun OrderItem (
     order : MinimalOrder,
-    nextState : Int?,
     day : Instant,
     isExpanded : Boolean,
     toggle : () -> Unit,
@@ -163,9 +153,10 @@ private fun OrderItem (
             Row (verticalAlignment = Alignment.CenterVertically) {
                 Text(UIConverter.convert(order.day), modifier = Modifier.weight(1.0F))
                 Text(stringArrayResource(id = R.array.order_state)[order.orderState.ordinal])
+                val nextState = order.orderState.nextState()
                 if (nextState != null) {
                     Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, modifier = Modifier.height(14.dp))
-                    Text(stringArrayResource(id = R.array.order_state)[nextState], modifier = Modifier.padding(start = 4.dp))
+                    Text(stringArrayResource(id = R.array.order_state)[nextState.ordinal], modifier = Modifier.padding(start = 4.dp))
                 }
             }
         },
@@ -187,8 +178,8 @@ private fun OrderItem (
 @Composable
 private fun LineItem (
     line: MinimalLine,
-    isCancelable : Boolean,
     day : Instant,
+    isCancelable : Boolean,
     backgroundColor : Color,
 ) {
     val colors : ListItemColors = ListItemDefaults.colors(

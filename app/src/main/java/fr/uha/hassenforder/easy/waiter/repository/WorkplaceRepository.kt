@@ -7,7 +7,9 @@ import fr.uha.hassenforder.easy.waiter.dto.AssociatedCategory
 import fr.uha.hassenforder.easy.waiter.model.CCAType
 import fr.uha.hassenforder.easy.waiter.dto.IFullLine
 import fr.uha.hassenforder.easy.waiter.model.Line
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import fr.uha.hassenforder.easy.waiter.model.Order
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 import fr.uha.hassenforder.easy.waiter.provider.WorkerProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -34,11 +36,11 @@ class WorkplaceRepository (
         return lineDao.getAllFullLinesWithoutAt(day.truncatedTo(ChronoUnit.DAYS))
     }
 
-    fun getAllFullLinesWithoutAtInLineState (day : Instant, lineState: Line.State) : Flow<List<IFullLine>> {
+    fun getAllFullLinesWithoutAtInLineState (day : Instant, lineState: LineState) : Flow<List<IFullLine>> {
         return lineDao.getAllFullLinesWithoutAtInLineState(day.truncatedTo(ChronoUnit.DAYS), lineState)
     }
 
-    fun getAllFullLinesWithoutAtInOrderState (day : Instant, orderState : Order.OrderState) : Flow<List<IFullLine>> {
+    fun getAllFullLinesWithoutAtInOrderState (day : Instant, orderState : OrderState) : Flow<List<IFullLine>> {
         return lineDao.getAllFullLinesWithoutAtInOrderState(day.truncatedTo(ChronoUnit.DAYS), orderState)
     }
 
@@ -50,7 +52,7 @@ class WorkplaceRepository (
         return lineDao.getFullLinesWithoutForWorkplaceAt(workplaceId, day.truncatedTo(ChronoUnit.DAYS))
     }
 
-    fun getFullLinesWithoutForWorkplaceAtInLineState (workplaceId : Long, day : Instant, lineState: Line.State) : Flow<List<IFullLine>> {
+    fun getFullLinesWithoutForWorkplaceAtInLineState (workplaceId : Long, day : Instant, lineState: LineState) : Flow<List<IFullLine>> {
         return lineDao.getFullLinesWithoutForWorkplaceAtInLineState(workplaceId, day.truncatedTo(ChronoUnit.DAYS), lineState)
     }
 

@@ -16,27 +16,13 @@ data class Reservation (
 
     @ColumnInfo(index=true)
     val tableId : Long,
-    val mode : Mode,
+    val mode : ReservationMode,
     val customerName : String,
     val day : Instant,
     val seats : Int,
     var reservationCreatedDate: Instant? = null,
     var reservationUpdatedDate: Instant? = null,
 ) : Timable {
-
-    enum class Mode {
-        NOT,
-        BY_MAIL,
-        BY_FORM,
-        BY_PHONE,
-        BY_TEXT,
-        INPLACE,
-        CANCELED,
-        ;
-        companion object {
-            val allowed: Array<Mode> = arrayOf(INPLACE, BY_MAIL, BY_FORM, BY_PHONE, BY_TEXT)
-        }
-    }
 
     override fun getCreatedDate(): Instant? {
         return reservationCreatedDate

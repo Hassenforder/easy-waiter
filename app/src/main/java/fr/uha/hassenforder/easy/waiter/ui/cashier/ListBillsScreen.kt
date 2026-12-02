@@ -17,7 +17,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.uha.hassenforder.easy.android.ui.DecoratorProperties
 import fr.uha.hassenforder.easy.android.ui.screen.StateScreen
-import fr.uha.hassenforder.easy.android.ui.app.AppMenuEntry
 import fr.uha.hassenforder.easy.android.ui.app.AppTopBar
 import fr.uha.hassenforder.easy.android.ui.app.appMenuEntriesBuilder
 import fr.uha.hassenforder.easy.android.ui.field.date.ActionOneDayLess
@@ -88,7 +87,7 @@ private fun SuccessListScreen(
                 lines = uiState.bills,
                 day = uiState.nowDay,
                 properties = ListLinesProperties(ListLinesProperties.Initial.INITIAL_CLOSED),
-                onProcessLines = { oid, _ -> send(ListBillsViewModel.UIEvent.OnValidateOrder(oid)) },
+                onProcessOrder = { oid, _ -> send(ListBillsViewModel.UIEvent.OnValidateOrder(oid)) },
             )
         }
     }

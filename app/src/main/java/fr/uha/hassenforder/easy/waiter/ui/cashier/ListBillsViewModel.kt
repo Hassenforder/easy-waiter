@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
 import androidx.compose.runtime.Immutable
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 import javax.inject.Inject
 
 @HiltViewModel
@@ -69,9 +70,9 @@ class ListBillsViewModel @Inject constructor (
             } else {
                 when (it.third) {
                     Kind.ALL -> repository.getAllFullLinesWithoutAt(it.second)
-                    Kind.ONLY_PROCESSING -> repository.getAllFullLinesWithoutAtInOrderState(it.second, Order.OrderState.PROCESSING)
-                    Kind.ONLY_BILLING -> repository.getAllFullLinesWithoutAtInOrderState(it.second, Order.OrderState.BILLING)
-                    Kind.ONLY_PAYED -> repository.getAllFullLinesWithoutAtInOrderState(it.second, Order.OrderState.PAYED)
+                    Kind.ONLY_PROCESSING -> repository.getAllFullLinesWithoutAtInOrderState(it.second, OrderState.PROCESSING)
+                    Kind.ONLY_BILLING -> repository.getAllFullLinesWithoutAtInOrderState(it.second, OrderState.BILLING)
+                    Kind.ONLY_PAYED -> repository.getAllFullLinesWithoutAtInOrderState(it.second, OrderState.PAYED)
                 }
             }
         }

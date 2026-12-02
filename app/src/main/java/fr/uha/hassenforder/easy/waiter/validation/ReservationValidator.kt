@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import fr.uha.hassenforder.easy.waiter.R
 import fr.uha.hassenforder.easy.waiter.dto.TableWithReservation
 import fr.uha.hassenforder.easy.waiter.model.Reservation
+import fr.uha.hassenforder.easy.waiter.model.ReservationMode
 import java.time.Instant
 
 @Immutable
@@ -33,7 +34,9 @@ class ReservationValidator (private val table : TableWithReservation) {
     }
 
     @Suppress("SameReturnValue")
-    private fun validateMode(newValue: Reservation.Mode): Int? {
+    private fun validateMode(newValue: ReservationMode): Int? {
+        if (newValue == ReservationMode.NOT) return R.string.reservation_mode_not_set
+        if (newValue == ReservationMode.CANCELED) return R.string.reservation_mode_is_cancelled
         return null
     }
 

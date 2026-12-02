@@ -12,6 +12,7 @@ import fr.uha.hassenforder.easy.waiter.dto.IFullLine
 import fr.uha.hassenforder.easy.waiter.model.Category
 import fr.uha.hassenforder.easy.waiter.model.Line
 import fr.uha.hassenforder.easy.waiter.model.LineOption
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import fr.uha.hassenforder.easy.waiter.model.Order
 import fr.uha.hassenforder.easy.waiter.model.Reservation
 import fr.uha.hassenforder.easy.waiter.provider.WorkerProvider
@@ -78,7 +79,7 @@ class OrderRepository (
             val lineId = lineDao.create(
                 Line(
                     lid=0,
-                    state=Line.State.TAKEN,
+                    state= LineState.TAKEN,
                     assignedTo = null,
                     orderId=orderId,
                     mealId=mealId,

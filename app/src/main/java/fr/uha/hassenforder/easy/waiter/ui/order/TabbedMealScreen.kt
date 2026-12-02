@@ -148,7 +148,7 @@ fun TabbedMealScreen(
 //                ListLinesProperties(ListLinesProperties.Initial.STAY_OPENED),
                 ListLinesProperties(ListLinesProperties.Initial.INITIAL_OPENED),
                 onCancelLine = { send(TakeOrderViewModel.UIEvent.OnCancelLine(it)) },
-                onProcessLines = { oid, _ -> send(TakeOrderViewModel.UIEvent.OnValidateOrder(oid)) }
+                onProcessOrder = { oid, _ -> send(TakeOrderViewModel.UIEvent.OnValidateOrder(oid)) }
             )
         } else {
             MealScreen(menuList[it], send)

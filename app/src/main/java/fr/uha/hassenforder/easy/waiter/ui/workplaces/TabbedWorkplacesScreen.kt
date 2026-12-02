@@ -64,14 +64,14 @@ fun TabbedWorkplacesScreen(
         pageSpacing = 1.dp
     ) {
         val linesStateIndex = if (it == 0) 0 else uiState.workplaces[it - 1].cid
-        val uiLineState = uiState.mapLines[linesStateIndex]
-        StateScreen(uiLineState ?: Result.Loading()) {
+        val uiLineState = uiState.mapLines[linesStateIndex] ?: Result.Loading()
+        StateScreen(uiLineState) {
             ListLinesScreen(
                 lines = it,
                 day = uiState.nowDay,
                 properties = ListLinesProperties(if (linesStateIndex == 0L) ListLinesProperties.Initial.INITIAL_CLOSED else ListLinesProperties.Initial.INITIAL_OPENED),
                 onCancelLine = { send(WorkplacesViewModel.UIEvent.OnCancelLine(it)) },
-                onProcessLines = { _, list -> send(WorkplacesViewModel.UIEvent.OnDeliverLines(list)) },
+                onProcessOrder = { _, list -> send(WorkplacesViewModel.UIEvent.OnDeliverLines(list)) },
             )
         }
     }
