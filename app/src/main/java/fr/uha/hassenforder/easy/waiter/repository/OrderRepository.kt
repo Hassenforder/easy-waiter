@@ -14,10 +14,13 @@ import fr.uha.hassenforder.easy.waiter.model.Line
 import fr.uha.hassenforder.easy.waiter.model.LineOption
 import fr.uha.hassenforder.easy.waiter.model.LineState
 import fr.uha.hassenforder.easy.waiter.model.Order
+import fr.uha.hassenforder.easy.waiter.model.OrderState
 import fr.uha.hassenforder.easy.waiter.model.Reservation
 import fr.uha.hassenforder.easy.waiter.provider.WorkerProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -40,6 +43,17 @@ class OrderRepository (
 
     fun getOrdersForTableAt(tid : Long, now: Instant): Flow<List<Order>> {
         return orderDao.getOrdersForAt(tid, now.truncatedTo(ChronoUnit.DAYS))
+    }
+
+    fun getOrderIdForTableAt(tid : Long, now: Instant): Flow<Long> {
+        val orderId = orderDao.getOrdersForAt(tid, now.truncatedTo(ChronoUnit.DAYS)).map {
+            if (it.isEmpty()) {
+                create(Order(oid=0, tid=tid, day= now, orderState = OrderState.TAKEN, orderAmount =  0))
+            } else {
+                it[0].oid
+            }
+        }
+        return orderId
     }
 
     fun getFullLinesWithOptionsForOrder (orderId : Long) : Flow<List<IFullLine>> {
