@@ -27,7 +27,7 @@ class CashierWorker @AssistedInject constructor (
 
     private fun getOrder (lines : List<FullLineWithOptions>) : Order? {
         val order = lines[0].order
-        if (order.orderState != OrderState.PROCESSING) return null
+        if (order.orderState != OrderState.DELIVERED) return null
         return order
     }
 

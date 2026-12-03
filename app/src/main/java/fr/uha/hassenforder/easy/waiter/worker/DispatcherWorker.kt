@@ -53,7 +53,7 @@ class DispatcherWorker @AssistedInject constructor (
 
     @Suppress("unused")
     private fun processBilling (lines : List<IFullLine>, order : Order, tableName : String) : Boolean {
-        if (order.orderState != OrderState.PROCESSING) return false
+        if (order.orderState != OrderState.DELIVERED) return false
         val states = lines.groupBy { it.getState() }
         val trouble = states.keys.filter { it != LineState.CANCELED && it != LineState.DELIVERED }
         val empty = trouble.isEmpty()

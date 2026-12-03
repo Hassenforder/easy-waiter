@@ -153,6 +153,7 @@ fun TabbedMealScreen(
         } else {
             MealScreen(
                 mealList = menuList[it],
+                listOfOrders = uiState.lines,
                 onOrder = { mealId, options -> send(TakeOrderViewModel.UIEvent.OnAddMealLine(uiState.orderId, mealId, options)) }
             )
         }
