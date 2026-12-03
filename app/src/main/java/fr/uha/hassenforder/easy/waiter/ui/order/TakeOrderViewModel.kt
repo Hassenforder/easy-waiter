@@ -57,19 +57,7 @@ class TakeOrderViewModel @Inject constructor (
     private val _count: MutableStateFlow<Int> = MutableStateFlow(0)
 
     private val _orderId = MutableStateFlow(0L)
-/*
-        private val _tableAndDay = MutableStateFlow(0L to Instant.now())
 
-        private val _orderId = _tableAndDay.flatMapLatest {
-            repository.getOrdersForTableAt(it.first, it.second).map { orders ->
-                if (orders.isEmpty()) {
-                    repository.create(Order(oid=0, tid=it.first, day= it.second, orderState = OrderState.TAKEN, orderAmount =  0))
-                } else {
-                    orders[0].oid
-                }
-            }
-        }
-    */
     init {
         repository.getRootCategory(R.string.category_order)
             .map {

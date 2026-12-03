@@ -41,10 +41,6 @@ class OrderRepository (
         return categoryDao.getChildCategories(parentIds)
     }
 
-    fun getOrdersForTableAt(tid : Long, now: Instant): Flow<List<Order>> {
-        return orderDao.getOrdersForAt(tid, now.truncatedTo(ChronoUnit.DAYS))
-    }
-
     fun getOrderIdForTableAt(tid : Long, now: Instant): Flow<Long> {
         val orderId = orderDao.getOrdersForAt(tid, now.truncatedTo(ChronoUnit.DAYS)).map {
             if (it.isEmpty()) {
