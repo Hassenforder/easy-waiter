@@ -79,6 +79,8 @@
     <string name="workers">Workers</string>
     <string name="cancel">Cancel</string>
     <string name="cancel_all">Cancel All</string>
+    <string name="title_order">Order</string>
+    <string name="title_take">Take</string>
 
     <plurals name="seats">
         <item quantity="zero"> No seat</item>

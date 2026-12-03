@@ -23,10 +23,10 @@ fun TakeOrderScreen(
     nowDay : Instant,
 ) {
     val uiState by vm.uiState.collectAsStateWithLifecycle()
-    val defaultDocumentName = stringResource(id = R.string.title_orders)
+    val defaultDocumentName = stringResource(id = R.string.title_order)
 
     LaunchedEffect(Unit) {
-        vm.titleBuilder.setScreenNameId(sid = R.string.title_list)
+        vm.titleBuilder.setScreenNameId(sid = R.string.title_take)
         vm.titleBuilder.setDefaultDocumentName(defaultDocumentName)
         vm.takeOrder(tid, nowDay)
     }

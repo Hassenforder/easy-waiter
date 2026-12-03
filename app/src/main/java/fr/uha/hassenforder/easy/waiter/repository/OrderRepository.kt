@@ -20,6 +20,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import java.time.Instant
+import java.time.temporal.ChronoUnit
 
 class OrderRepository (
     private val dispatcher: CoroutineDispatcher,
@@ -37,8 +38,8 @@ class OrderRepository (
         return categoryDao.getChildCategories(parentIds)
     }
 
-    fun getOrdersForAt(tid : Long, now: Instant): Flow<List<Order>> {
-        return orderDao.getOrdersForAt(tid, now)
+    fun getOrdersForTableAt(tid : Long, now: Instant): Flow<List<Order>> {
+        return orderDao.getOrdersForAt(tid, now.truncatedTo(ChronoUnit.DAYS))
     }
 
     fun getFullLinesWithOptionsForOrder (orderId : Long) : Flow<List<IFullLine>> {

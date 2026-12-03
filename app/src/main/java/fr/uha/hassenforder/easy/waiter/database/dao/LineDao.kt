@@ -52,7 +52,7 @@ abstract class LineDao : SmartDao<Line>() {
                 " INNER JOIN categories AS C " +
                 " ON L.mealId = C.cid " +
                 " INNER JOIN orders AS O " +
-                " ON L.orderId = O.oid AND O.day == :day" +
+                " ON L.orderId = O.oid AND O.day >= :day" +
                 " INNER JOIN tables AS T " +
                 " ON O.tid = T.tid "
     )
@@ -67,7 +67,7 @@ abstract class LineDao : SmartDao<Line>() {
                 " INNER JOIN categories AS C " +
                 " ON L.mealId = C.cid " +
                 " INNER JOIN orders AS O " +
-                " ON L.orderId = O.oid AND O.day == :day" +
+                " ON L.orderId = O.oid AND O.day >= :day" +
                 " INNER JOIN tables AS T " +
                 " ON O.tid = T.tid " +
                 " WHERE L.state = :lineState"
@@ -83,7 +83,7 @@ abstract class LineDao : SmartDao<Line>() {
                 " INNER JOIN categories AS C " +
                 " ON L.mealId = C.cid " +
                 " INNER JOIN orders AS O " +
-                " ON L.orderId = O.oid AND O.day == :day AND O.orderState = :state " +
+                " ON L.orderId = O.oid AND O.day >= :day AND O.orderState = :state " +
                 " INNER JOIN tables AS T " +
                 " ON O.tid = T.tid "
     )
@@ -129,7 +129,7 @@ abstract class LineDao : SmartDao<Line>() {
                 " INNER JOIN categories AS C " +
                 " ON L.mealId = C.cid " +
                 " INNER JOIN orders AS O " +
-                " ON L.orderId = O.oid AND O.day == :day" +
+                " ON L.orderId = O.oid AND O.day >= :day" +
                 " INNER JOIN tables AS T " +
                 " ON O.tid = T.tid " +
                 " WHERE L.assignedTo = :wid"
@@ -145,7 +145,7 @@ abstract class LineDao : SmartDao<Line>() {
                 " INNER JOIN categories AS C " +
                 " ON L.mealId = C.cid " +
                 " INNER JOIN orders AS O " +
-                " ON L.orderId = O.oid AND O.day == :day" +
+                " ON L.orderId = O.oid AND O.day >= :day" +
                 " INNER JOIN tables AS T " +
                 " ON O.tid = T.tid " +
                 " WHERE L.assignedTo = :wid AND L.state = :lineState"

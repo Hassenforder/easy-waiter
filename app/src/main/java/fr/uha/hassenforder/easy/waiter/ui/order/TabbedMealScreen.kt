@@ -147,11 +147,14 @@ fun TabbedMealScreen(
                 Instant.now(),
 //                ListLinesProperties(ListLinesProperties.Initial.STAY_OPENED),
                 ListLinesProperties(ListLinesProperties.Initial.INITIAL_OPENED),
-                onCancelLine = { send(TakeOrderViewModel.UIEvent.OnCancelLine(it)) },
+                onCancelLine = { send(TakeOrderViewModel.UIEvent.OnCancelMealLine(it)) },
                 onProcessOrder = { oid, _ -> send(TakeOrderViewModel.UIEvent.OnValidateOrder(oid)) }
             )
         } else {
-            MealScreen(menuList[it], send)
+            MealScreen(
+                mealList = menuList[it],
+                onOrder = { mealId, options -> send(TakeOrderViewModel.UIEvent.OnAddMealLine(uiState.orderId, mealId, options)) }
+            )
         }
     }
 }

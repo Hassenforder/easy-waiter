@@ -17,7 +17,7 @@ abstract class OrderDao : SmartDao<Order>() {
         data class Amount(val oid : Long, val orderAmount : Int, val orderState : OrderState = OrderState.BILLING) : OrderUpdate()
     }
 
-    @Query("SELECT * FROM orders WHERE day = :now AND tid = :tid")
+    @Query("SELECT * FROM orders WHERE tid = :tid AND day >= :now ORDER BY day DESC ")
     abstract fun getOrdersForAt(tid: Long, now: Instant): Flow<List<Order>>
 
     @Update(entity = Order::class)

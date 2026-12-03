@@ -28,42 +28,42 @@ import fr.uha.hassenforder.easy.waiter.ui.CategoryTree
 
 @Composable
 fun MealScreen(
-    categoryTree: CategoryTree,
-    send: (TakeOrderViewModel.UIEvent) -> Unit,
+    mealList: CategoryTree,
+    onOrder: (mealId : Long, options : List<Long>) -> Unit,
 ) {
     LazyColumn {
         items(
-            categoryTree.children.filter {
+            mealList.children.filter {
                 it.element.association.type == CCAType.BELONGS && ! it.element.category.hidden
             },
             key = { it.element.category.cid }
         ) {
-            MealItem(it, send)
+            MealItem(it, onOrder)
             HorizontalDivider(color = MaterialTheme.colorScheme.onBackground)
         }
     }
 }
 
 @Composable
-fun MealItem(category: CategoryTree, send: (TakeOrderViewModel.UIEvent) -> Unit) {
+fun MealItem(meal: CategoryTree, onOrder: (mealId : Long, options : List<Long>) -> Unit) {
     val checked = remember { mutableStateListOf<Long> () }
     Column {
         Row {
             Text(
-                value = category.element.category.label,
+                value = meal.element.category.label,
                 modifier = Modifier.weight(1.0F),
                 fontSize = 28.sp,
             )
             Button(onClick = {
-                send (TakeOrderViewModel.UIEvent.OnAddLine(category.element.category.cid, checked))
+                onOrder(meal.element.category.cid, checked)
             }) {
                 Text(stringResource(id = R.string.order))
             }
         }
-        val subMenus = category.children.filter {
+        val subMenus = meal.children.filter {
             it.element.association.type == CCAType.SUB_MENU && ! it.element.category.hidden
         }.flatMap { it.children }
-        val allTogether = category.children + subMenus
+        val allTogether = meal.children + subMenus
         val optionYes = allTogether.filter {
             it.element.association.type == CCAType.OPTION_YES && ! it.element.category.hidden
         }

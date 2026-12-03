@@ -16,6 +16,7 @@ import fr.uha.hassenforder.easy.waiter.dto.CategoryWithRelated
 import fr.uha.hassenforder.easy.waiter.dto.IFullLine
 import fr.uha.hassenforder.easy.waiter.model.CCAType
 import fr.uha.hassenforder.easy.waiter.model.CategoryCategoryAssociation
+import fr.uha.hassenforder.easy.waiter.model.LineState
 import fr.uha.hassenforder.easy.waiter.model.Order
 import fr.uha.hassenforder.easy.waiter.model.OrderState
 import fr.uha.hassenforder.easy.waiter.repository.OrderRepository
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -54,7 +56,17 @@ class TakeOrderViewModel @Inject constructor (
     private val _fetchCategories: MutableSharedFlow<List<Long>> = MutableSharedFlow()
     private val _count: MutableStateFlow<Int> = MutableStateFlow(0)
 
-    private val _orderId = MutableStateFlow<Long>(0)
+    private val _tableAndDay = MutableStateFlow(0L to Instant.now())
+
+    private val _orderId = _tableAndDay.flatMapLatest {
+        repository.getOrdersForTableAt(it.first, it.second).map { orders ->
+            if (orders.isEmpty()) {
+                repository.create(Order(oid=0, tid=it.first, day= it.second, orderState = OrderState.TAKEN, orderAmount =  0))
+            } else {
+                orders[0].oid
+            }
+        }
+    }
 
     init {
         repository.getRootCategory(R.string.category_order)
@@ -95,14 +107,27 @@ class TakeOrderViewModel @Inject constructor (
     data class UIState (
         val uiTitle: UITitle,
         val categories: CategoryTree?,
+        val orderId : Long,
         val lines : List<IFullLine>
     )
 
-    val uiState : StateFlow<Result<UIState>> = combine(_uiTitle, _categories, _lines, _count)
-        { t, c, l, x ->
+    private fun isFullyDelivered (lines : List<IFullLine>) : Boolean {
+        if (lines.isEmpty()) return false
+        val remaining = lines.count { it.getState() != LineState.DELIVERED && it.getState() != LineState.CANCELED}
+        return remaining == 0
+    }
+
+    val uiState : StateFlow<Result<UIState>> = combine(_uiTitle, _categories, _orderId, _lines, _count)
+        { t, c, o, l, x ->
             if (x != -1) Result.Loading(t)
             else if (l !is Result.Success) Result.Loading(t)
-            else Result.Success(UIState(t, c, l.content))
+            else {
+                if (isFullyDelivered(l.content)) {
+                    // now all meal are DELIVERED so the order can move to DELIVERED
+                    repository.update(OrderUpdate.State(o, OrderState.DELIVERED))
+                }
+                Result.Success(UIState(t, c, o, l.content))
+            }
         }
         .stateIn(
             scope = viewModelScope,
@@ -113,19 +138,13 @@ class TakeOrderViewModel @Inject constructor (
     sealed class UIEvent {
         data object OnBack : UIEvent()
         data class OnCancelOrder(val newValue: Order): UIEvent()
-        data class OnCancelLine(val newValue: IFullLine) : UIEvent()
-        data class OnAddLine(val category: Long, val options: List<Long>) : UIEvent()
+        data class OnCancelMealLine(val newValue: IFullLine) : UIEvent()
+        data class OnAddMealLine(val orderId: Long, val mealId: Long, val options: List<Long>) : UIEvent()
         data class OnValidateOrder(val newValue: Long): UIEvent()
     }
 
     fun takeOrder (tid : Long, now : Instant) = viewModelScope.launch {
-        repository.getOrdersForAt(tid, now).collect {
-            if (it.isNotEmpty()) {
-                _orderId.value = it[0].oid
-            } else {
-                _orderId.value = repository.create(Order(oid=0, tid=tid, orderState = OrderState.TAKEN, orderAmount =  0, day= now))
-            }
-        }
+        _tableAndDay.value = tid to now
     }
 
     private fun price (cid: Long) : Int{
@@ -147,17 +166,17 @@ class TakeOrderViewModel @Inject constructor (
         return 0
     }
 
-    private fun addLine(mealId: Long, optionIds: List<Long>) = viewModelScope.launch {
+    private fun addMealLine(orderId: Long, mealId: Long, optionIds: List<Long>) = viewModelScope.launch {
         val mealPrice = price(mealId)
         val fullPrice = optionIds.map { price(it) }.fold (mealPrice) { v, p -> v + p}
-        repository.createLineWithOptions(_orderId.value, mealId, optionIds, fullPrice)
+        repository.createLineWithOptions(orderId, mealId, optionIds, fullPrice)
     }
 
     private fun cancelOrder(order : Order) = viewModelScope.launch {
         repository.update(OrderUpdate.State(order.oid, OrderState.CANCELED))
     }
 
-    private fun cancelLine(iLine : IFullLine) = viewModelScope.launch {
+    private fun cancelMealLine(iLine : IFullLine) = viewModelScope.launch {
         repository.update(LineUpdate.Cancel(iLine.getLid()))
     }
 
@@ -169,8 +188,8 @@ class TakeOrderViewModel @Inject constructor (
         when (uiEvent) {
             is UIEvent.OnBack -> navigator.navigateUp()
             is UIEvent.OnCancelOrder -> cancelOrder(uiEvent.newValue)
-            is UIEvent.OnCancelLine -> cancelLine(uiEvent.newValue)
-            is UIEvent.OnAddLine -> addLine(uiEvent.category, uiEvent.options)
+            is UIEvent.OnCancelMealLine -> cancelMealLine(uiEvent.newValue)
+            is UIEvent.OnAddMealLine -> addMealLine(uiEvent.orderId, uiEvent.mealId, uiEvent.options)
             is UIEvent.OnValidateOrder -> validateOrder(uiEvent.newValue)
         }
     }
